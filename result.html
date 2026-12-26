@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TASTE LAB | 분석 결과</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    
+/* RESULT PAGE */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', sans-serif;
+    line-height: 1.8;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.result-container {
+    width: min(900px, 88%);
+    margin: 0 auto;
+    padding: 65px 0 40px;
+}
+
+/* 제목 영역 */
+.result-header {
+    text-align: left;
+    margin-bottom: 38px;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid var(--line);
+}
+
+.result-header .eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    margin: 0 0 10px;
+}
+
+.result-header h1 {
+    color: var(--text);
+    font-size: 32px;
+    font-weight: 750;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.result-header p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* 결과 섹션 */
+.result-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 22px rgba(65, 52, 38, 0.025);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    margin-bottom: 10px;
+}
+
+.result-section h2 {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 22px;
+}
+
+.result-section h3 {
+    color: var(--accent-dark);
+    font-size: 18px;
+    margin: 28px 0 12px;
+}
+
+.result-section p {
+    color: #625A50;
+    font-size: 15px;
+    line-height: 2;
+    margin: 0 0 17px;
+    word-break: keep-all;
+}
+
+/* 점수 영역 */
+.score-area {
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 22px 0;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.score-row:last-child {
+    border-bottom: none;
+}
+
+.score-name {
+    color: var(--muted);
+}
+
+.score-value {
+    color: var(--accent-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 개인별 해석 */
+.interpretation {
+    background: #FAF8F4;
+    border-left: 3px solid var(--accent);
+    border-radius: 5px 12px 12px 5px;
+    padding: 20px 22px;
+    margin-top: 22px;
+}
+
+.interpretation h3 {
+    margin-top: 0;
+}
+
+/* 진로 연계 영역 */
+.career-section {
+    background: var(--paper);
+    border-color: var(--line);
+}
+
+.career-section h2 {
+    color: var(--text);
+}
+
+.career-section h3 {
+    color: var(--accent-dark);
+}
+
+/* 안내 문구 */
+.notice {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    background: var(--soft);
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 25px !important;
+}
+
+/* 하단 버튼 */
+.button-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 40px 0 60px;
+    flex-wrap: wrap;
+}
+
+.result-button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px 30px;
+    background: var(--accent);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.result-button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.result-button.secondary {
+    background: var(--soft);
+    color: var(--accent-dark);
+    border: 1px solid var(--line);
+}
+
+.result-button.secondary:hover {
+    background: var(--line);
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .result-container {
+        width: 92%;
+        padding: 42px 0 30px;
+    }
+
+    .result-header {
+        margin-bottom: 35px;
+    }
+
+    .result-section {
+        padding: 23px 20px;
+    }
+
+    .result-section h2 {
+        font-size: 21px;
+    }
+
+    .result-section p {
+        font-size: 14px;
+    }
+}
+
+  </style>
+</head>
+
+<body>
+  <main class="result-container">
+
+    
+      <div class="result-header">
+    <p class="eyebrow">YOUR TASTE REPORT</p>
+    <h1>나의 미각 분석 결과</h1>
+    <p>여섯 가지 음식에 대한 응답을 바탕으로 살펴보는 나의 미각 특성</p>
+</div>
+  
+
+    <div id="result-content">
+      <!-- JavaScript가 분석 결과를 여기에 표시합니다. -->
+    </div>
+
+    <div class="button-area">
+      <button class="result-button secondary" onclick="location.href='index.html'">
+        처음으로
+      </button>
+      <button class="result-button" onclick="window.print()">
+        결과 저장하기
+      </button>
+    </div>
+
+  </main>
+
+  <script src="result.js"></script>
+</body>
+</html>

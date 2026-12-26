@@ -1,0 +1,343 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #F5F2EC;
+    --paper: #FFFEFB;
+    --accent: #967D62;
+    --accent-dark: #735D46;
+    --text: #342F29;
+    --muted: #898074;
+    --line: #E8E1D7;
+    --soft: #F0EBE3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', sans-serif;
+    letter-spacing: -0.035em;
+    line-height: 1.8;
+}
+
+/* HEADER */
+header {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 254, 251, 0.7);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.06em;
+}
+
+/* 공통 문구 */
+.eyebrow {
+    margin: 0 0 18px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+h1 {
+    margin: 0 0 22px;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.06em;
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* 첫 화면 */
+.main-page {
+    min-height: calc(100vh - 76px - 60px);
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.main-page .eyebrow {
+    margin-bottom: 28px;
+}
+
+.main-page h1 {
+    margin-bottom: 26px;
+    font-size: clamp(32px, 4.5vw, 44px);
+    line-height: 1.45;
+}
+
+.main-page .intro {
+    margin: 0;
+}
+
+.start-btn {
+    margin-top: 42px;
+    padding: 15px 34px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.start-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* TEST PAGE */
+.test-container {
+    width: min(1000px, 88%);
+    margin: 0 auto;
+    padding: 65px 0 100px;
+}
+
+.test-container > .eyebrow {
+    margin-bottom: 12px;
+}
+
+.test-container > h1 {
+    margin-bottom: 15px;
+}
+
+.test-container > .intro {
+    margin: 0 0 32px;
+}
+
+/* 진행 상황 */
+.progress {
+    display: inline-block;
+    padding: 9px 17px;
+    margin: 0 0 30px;
+    background: var(--soft);
+    color: var(--accent-dark);
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 음식 카드 목록 */
+#food-list {
+     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    width: 100%;
+}
+
+/* 음식 카드 */
+.food-card {
+    min-width: 0;
+    padding: 27px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(65, 52, 38, 0.025);
+}
+
+.food-card h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.food-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 0~10점 버튼 균등 배치 */
+.score-buttons {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin-top: 23px;
+}
+
+.score-buttons button {
+    min-width: 0;
+    width: 100%;
+    height: 41px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F5F1EA;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.score-buttons button:hover {
+    background: var(--soft);
+    border-color: var(--accent);
+}
+
+/* 선택된 점수 */
+.score-buttons button.selected,
+.score-buttons button.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* 점수 양끝 설명 */
+.intensity-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.intensity-labels span:last-child {
+    text-align: right;
+}
+
+/* 테스트 완료 */
+.complete-btn {
+    display: block;
+    margin: 75px auto 0;
+    padding: 16px 38px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.complete-btn:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.complete-btn:disabled {
+    background: #D8CCBC;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 경고 문구 */
+.warning {
+    margin-top: 18px;
+    color: #A36E5E;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    padding: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    header {
+        height: 65px;
+        padding: 0 5%;
+    }
+
+    .main-page {
+        min-height: calc(100vh - 125px);
+        width: 90%;
+    }
+
+    .main-page h1 {
+        font-size: 30px;
+    }
+
+    .main-page .intro {
+        font-size: 14px;
+    }
+
+    .test-container {
+        width: 92%;
+        padding: 42px 0 70px;
+    }
+
+    #food-list {
+        display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+
+    }
+
+    .food-card {
+        padding: 22px 17px;
+    }
+
+    .score-buttons {
+        gap: 4px;
+    }
+
+    .score-buttons button {
+        height: 36px;
+        font-size: 11px;
+    }
+
+    .complete-btn {
+        margin-top: 55px;
+    }
+}
+.score-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.score-labels span:last-child {
+    text-align: right;
+}
